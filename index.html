@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siklusku – Pelacak Siklus & Tanya Jawab Kesehatan Reproduksi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{--bg:#FAF6FC;--sf:#fff;--ink:#2A1440;--mu:#6E5C80;--ln:#E8DCF0;--soft:#F1E7F8;--c1:#E5487A;--c2:#F29E4C;--c3:#17A89A;--c4:#7B61E0;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150B20;--sf:#21122F;--ink:#F4ECFA;--mu:#B7A5C8;--ln:#3A2350;--soft:#2D1A40;--c1:#FF6B97;--c2:#FFB26B;--c3:#3FD8C7;--c4:#A18DFF;--on:#1B0B2A}}
+:root[data-theme="dark"]{--bg:#150B20;--sf:#21122F;--ink:#F4ECFA;--mu:#B7A5C8;--ln:#3A2350;--soft:#2D1A40;--c1:#FF6B97;--c2:#FFB26B;--c3:#3FD8C7;--c4:#A18DFF;--on:#1B0B2A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{background:radial-gradient(circle at 85% 10%,#B8368F66,transparent 45%),radial-gradient(circle at 10% 90%,#3C8DD955,transparent 50%),linear-gradient(160deg,#2B1241,#4A1B5E);color:#fff;padding:24px 16px 56px;border-radius:0 0 32px 32px}
+.in{max-width:640px;margin:0 auto}
+h1{font:400 2.7rem/1 "Young Serif",Georgia,serif;margin:0 0 6px}
+h2{font:400 1.25rem/1.25 "Young Serif",Georgia,serif;margin:0 0 6px}
+.hero p{margin:0 0 18px;color:#E9D8F3;max-width:44ch}
+.tabs{display:inline-flex;gap:4px;background:#ffffff22;padding:4px;border-radius:99px}
+.tabs button{border:0;background:none;color:#fff;font:600 .95rem Figtree,sans-serif;padding:9px 20px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:#2B1241}
+main{max-width:640px;margin:-36px auto 0;padding:0 16px 110px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:14px}
+.mu{color:var(--mu);margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;min-width:0}
+input[type=search]{width:100%;background:var(--sf);padding:13px 16px;border-radius:99px}
+.btn{font:inherit;font-weight:700;background:var(--c1);color:var(--on);border:0;border-radius:12px;padding:10px 18px;cursor:pointer}
+.lnk{font:inherit;background:none;border:0;color:var(--c1);cursor:pointer;text-decoration:underline;padding:4px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+.dial{display:block;margin:0 auto;max-width:300px;width:100%}
+.dial g{transform-box:fill-box;transform-origin:center}
+.draw{animation:sp 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sp{from{transform:rotate(-140deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none}}
+.big{font:400 38px "Young Serif",Georgia,serif;fill:var(--ink)}
+.ph{font:700 14px Figtree,sans-serif;fill:var(--mu)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:8px;font-size:.85rem;color:var(--mu)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.tip{border-left:5px solid var(--pc);padding-left:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.grid .card{margin:0}
+.lbl{color:var(--mu);font-size:.88rem}
+.val{font:400 1.2rem/1.3 "Young Serif",Georgia,serif}
+.sub{font-size:.88rem;color:var(--mu)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.9rem}
+.cal b{color:var(--mu);font-size:.78rem;font-weight:600;padding-bottom:4px}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.cal .p{background:var(--c1);color:var(--on);font-weight:700}
+.cal .pp{border:2px dashed var(--c1)}
+.cal .f{background:color-mix(in srgb,var(--c3) 28%,transparent)}
+.cal .o{background:var(--c3);color:var(--on);font-weight:700}
+.cal .td{box-shadow:0 0 0 2px var(--ink)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mh button{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:1.1rem;cursor:pointer}
+ul.h{list-style:none;margin:0;padding:0}
+ul.h li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}
+ul.h li:first-child{border-top:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.chips button{font:inherit;font-size:.88rem;background:var(--soft);color:var(--ink);border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details[open]{border-color:var(--c4)}
+details p{margin:10px 0 0}
+.note{font-size:.88rem;color:var(--mu);margin-top:18px;border-left:3px solid var(--c1);padding-left:12px}
+[hidden]{display:none!important}
+
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;border:0;background:none;color:var(--mu);font:600 .74rem Figtree,sans-serif;padding:6px 2px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:1.35rem;line-height:1}
+.nav button[aria-selected="true"]{color:var(--c1);background:var(--soft)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.opts button{font:inherit;font-size:.92rem;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:99px;padding:8px 14px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--c1);color:var(--on);border-color:var(--c1);font-weight:700}
+.moods button{display:flex;flex-direction:column;align-items:center;border-radius:16px;min-width:62px;font-size:.78rem}
+.moods button span{font-size:1.6rem;line-height:1.2}
+.ban{background:var(--soft);border-radius:16px;padding:14px 18px;margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.9rem}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--c4);min-width:6px}
+.bar em{font-style:normal;color:var(--mu);font-size:.82rem}
+.cols{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:8px}
+.cols div{flex:1;background:var(--c4);border-radius:6px 6px 0 0;position:relative;min-width:14px}
+.cols div b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--mu);font-weight:600}
+.btn2{font:inherit;font-weight:600;background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+.ok{color:var(--c3);font-weight:700;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+<h1>Siklusku</h1>
+<p>Kenali ritme tubuhmu. Catat siklus, mood, dan gejala, lalu pahami polanya. Datamu hanya tersimpan di perangkat ini.</p>
+</div></div>
+<main>
+<section id="home" role="tabpanel"></section>
+<section id="log" role="tabpanel" hidden></section>
+<section id="ins" role="tabpanel" hidden></section>
+<section id="faq" role="tabpanel" hidden>
+<input type="search" id="q" placeholder="Cari, misalnya: nyeri haid, keputihan, tidak teratur" aria-label="Cari pertanyaan">
+<div class="chips" id="chips"></div>
+<div id="res"></div>
+<div class="card"><h2>Butuh bantuan?</h2><p class="mu" style="margin:0">Jika kamu atau orang yang kamu kenal mengalami kekerasan, hubungi layanan SAPA 129 (telepon 129 atau WhatsApp 08111-129-129). Untuk pertanyaan kesehatan, hubungi Halo Kemenkes di 1500-567. Nomor dapat berubah, jadi cek situs resmi bila perlu.</p></div>
+</section>
+<p class="note">Informasi ini bersifat umum dan bukan pengganti pemeriksaan dokter. Jika kamu mengalami nyeri hebat, perdarahan sangat banyak, atau merasa khawatir, segera hubungi dokter atau puskesmas terdekat.</p>
+</main>
+<nav class="nav" role="tablist" aria-label="Menu utama">
+<button role="tab" id="n0" aria-selected="true"><span>🏠</span>Beranda</button>
+<button role="tab" id="n1" aria-selected="false"><span>✏️</span>Catat</button>
+<button role="tab" id="n2" aria-selected="false"><span>📊</span>Wawasan</button>
+<button role="tab" id="n3" aria-selected="false"><span>💬</span>Belajar</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+let S={starts:[],cycle:28,logs:{}};
+try{const r=localStorage.getItem('siklusku');if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.starts))S={starts:p.starts.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)),cycle:Math.min(45,Math.max(20,+p.cycle||28)),logs:p.logs&&typeof p.logs==='object'?p.logs:{}}}}catch(e){}
+const save=()=>{try{localStorage.setItem('siklusku',JSON.stringify(S))}catch(e){}};
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const I=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const A=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const D=(a,b)=>Math.round((a-b)/864e5);
+const F=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long'});
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+function cyc(){const s=[...S.starts].sort(),g=[];for(let i=1;i<s.length;i++){const d=D(P(s[i]),P(s[i-1]));if(d>=15&&d<=60)g.push(d)}
+if(!g.length)return{n:S.cycle,auto:false};const r=g.slice(-6);return{n:Math.round(r.reduce((a,b)=>a+b)/r.length),auto:true}}
+
+const MOOD=[['😄','Senang'],['😌','Tenang'],['😔','Sedih'],['😠','Kesal'],['😰','Cemas']];
+const FLOW=['Tidak ada','Ringan','Sedang','Deras'];
+const SYM=['Kram perut','Sakit kepala','Jerawat','Kembung','Lelah','Nyeri payudara','Mual','Nyeri punggung','Susah tidur','Mood swing'];
+const TIPS=['Minum air putih cukup sepanjang hari. Tubuh yang terhidrasi lebih nyaman saat haid.','Tidur 7–9 jam semalam membantu tubuh dan suasana hati lebih stabil.','Bergerak 30 menit sehari, misalnya jalan kaki, bisa mengurangi kram dan stres.','Ganti pembalut setiap 4–6 jam agar tetap bersih dan nyaman.','Sertakan sayur hijau, tahu, tempe, atau telur di piringmu untuk zat besi dan protein.','Tarik napas dalam beberapa menit saat stres. Cara sederhana ini sering membantu.','Catat gejalamu secara rutin. Polanya berguna saat kamu bertanya ke dokter.','Bicara dengan orang yang kamu percaya jika ada yang mengganggu pikiranmu. Kamu tidak sendirian.'];
+const FOOD={'Haid':'Perbanyak zat besi: daging, hati, telur, tahu, tempe, dan sayur hijau, ditambah buah kaya vitamin C. Minuman hangat bisa membantu meredakan kram.','Folikular':'Pilih protein dan karbohidrat kompleks: telur, ikan, nasi merah, oats, dan buah serta sayur segar.','Ovulasi':'Banyak minum air dan makan serat: sayur, buah berwarna, dan kacang-kacangan.','Luteal':'Pilih makanan kaya kalsium dan magnesium seperti yogurt, pisang, kacang, dan karbohidrat kompleks. Kurangi garam dan kafein bila PMS terasa berat.'};
+const TIP={'Haid':'Tubuhmu sedang melepas lapisan rahim. Istirahat cukup, kompres hangat jika kram, dan jangan ragu mengurangi aktivitas berat.','Folikular':'Umumnya energi mulai naik pada fase ini. Waktu yang enak untuk olahraga, belajar hal baru, dan beraktivitas lebih banyak.','Ovulasi':'Sel telur dilepas sekitar hari ini, dan ini masa paling subur dalam siklus. Beberapa orang merasakan nyeri ringan di satu sisi perut.','Luteal':'Menjelang haid, gejala PMS bisa muncul. Tidur cukup, kurangi kafein dan makanan asin, dan beri waktu untuk dirimu sendiri.'};
+let cm=null,first=true,ld=null,dr={m:'',f:0,s:[]},msg='',rst=false;
+const sorted=()=>[...S.starts].sort();
+function ints(){const s=sorted(),g=[];for(let i=1;i<s.length;i++){const d=D(P(s[i]),P(s[i-1]));if(d>=15&&d<=60)g.push(d)}return g}
+function home(){
+const s=sorted(),t=today(),el=$('#home');
+if(!s.length){el.innerHTML=`<div class="card"><h2>Selamat datang 🌸</h2><p class="mu">Mulai dengan memilih tanggal hari pertama haid terakhirmu. Semakin banyak haid yang kamu catat, semakin akurat perkiraannya.</p><div class="row"><input type="date" id="d0" value="${I(t)}" max="${I(t)}" aria-label="Tanggal hari pertama haid"><button class="btn" id="add0">Simpan</button></div></div>`;return}
+const last=P(s[s.length-1]),c=cyc(),cn=c.n,day=D(t,last)+1,ov=Math.max(cn-14,6),next=A(last,cn),left=D(next,t),late=day>cn;
+const ph=[[1,5,'Haid','--c1'],[6,ov-1,'Folikular','--c2'],[ov,ov+1,'Ovulasi','--c3'],[ov+2,cn,'Luteal','--c4']].filter(p=>p[1]>=p[0]);
+const cur=late?null:ph.find(p=>day>=p[0]&&day<=p[1]),pc=cur?cur[3]:'--c1',C=628.3;
+const seg=ph.map(p=>`<circle cx="120" cy="120" r="100" fill="none" stroke="var(${p[3]})" stroke-width="22" stroke-dasharray="${Math.max((p[1]-p[0]+1)/cn*C-3,1).toFixed(1)} ${C}" stroke-dashoffset="${(-(p[0]-1)/cn*C).toFixed(1)}" transform="rotate(-90 120 120)"/>`).join('');
+const th=Math.min(day-.5,cn)/cn*2*Math.PI-Math.PI/2,mx=(120+100*Math.cos(th)).toFixed(1),my=(120+100*Math.sin(th)).toFixed(1);
+let ovD=A(last,ov-1);if(D(t,ovD)>1)ovD=A(ovD,cn);
+const inF=D(t,ovD)>=-5&&D(t,ovD)<=1;
+const tip=late?'Haid belum datang dari perkiraan. Stres, sakit, dan perubahan berat badan bisa menundanya. Jika kamu sudah berhubungan seksual, tes kehamilan bisa dilakukan, dan periksa ke dokter jika haid berhenti lebih dari 3 bulan.':TIP[cur[2]];
+let rem='';
+if(late)rem='Haid terlambat dari perkiraan. Catat tanggal haid begitu datang agar prediksi tetap akurat.';
+else if(left>=0&&left<=3)rem=`Haid diperkirakan ${left===0?'hari ini':left+' hari lagi'}. Siapkan pembalut dan obat pereda nyeri yang biasa kamu pakai.`;
+else if(inF)rem='Kamu sedang berada di masa subur (perkiraan).';
+const lg=S.logs[I(t)],dt=TIPS[(t.getDate()+t.getMonth())%TIPS.length];
+if(!cm)cm=new Date(t.getFullYear(),t.getMonth(),1);
+const k=cm.getMonth(),dim=new Date(cm.getFullYear(),k+1,0).getDate(),off=(cm.getDay()+6)%7;
+const cls=d=>{const r=[];if(s.some(x=>{const n=D(d,P(x));return n>=0&&n<5}))r.push('p');
+for(let i=0;i<5;i++){if(i&&!r.length){const n=D(d,A(last,cn*i));if(n>=0&&n<5)r.push('pp')}const q=D(d,A(last,cn*i+ov-1));if(q===0)r.push('o');else if(q>=-5&&q<=1)r.push('f')}
+if(D(d,t)===0)r.push('td');return r.join(' ')};
+let cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(off);
+for(let n=1;n<=dim;n++)cells+=`<span class="${cls(new Date(cm.getFullYear(),k,n))}">${n}</span>`;
+el.innerHTML=`${rem?`<div class="ban">🔔 ${rem}</div>`:''}<div class="card"><svg class="dial" viewBox="0 0 240 240" role="img" aria-label="Hari ke-${day} dari siklus ${cn} hari${cur?', fase '+cur[2]:''}"><g class="${first?'draw':''}">${seg}</g><circle cx="${mx}" cy="${my}" r="14" fill="var(--sf)" stroke="var(--ink)" stroke-width="4"/><text class="big" x="120" y="124" text-anchor="middle">Hari ${day}</text><text class="ph" x="120" y="150" text-anchor="middle">${late?'Terlambat '+(day-cn)+' hari':'Fase '+cur[2].toLowerCase()}</text></svg>
+<div class="leg">${ph.map(p=>`<span><i class="dot" style="background:var(${p[3]})"></i>${p[2]}</span>`).join('')}</div></div>
+<div class="card tip" style="--pc:var(${pc})"><h2>${late?'Haid terlambat':'Hari ini: fase '+cur[2].toLowerCase()}</h2><p class="mu" style="margin:0">${tip}</p></div>
+<div class="card"><h2>Bagaimana harimu?</h2>${lg?`<p class="mu">Tercatat: ${lg.m||''} ${(lg.s||[]).join(', ')}</p>`:'<p class="mu">Catat mood dan gejalamu hari ini, hanya butuh beberapa detik.</p>'}<button class="btn" data-go="1">${lg?'Ubah catatan':'Catat hari ini'}</button></div>
+<div class="grid"><div class="card"><div class="lbl">Haid berikutnya</div><div class="val">${F(next)}</div><div class="sub">${left>0?left+' hari lagi':left===0?'hari ini':'sudah lewat '+(-left)+' hari'}</div></div><div class="card"><div class="lbl">Masa subur (perkiraan)</div><div class="val" style="color:var(--c3)">${F(A(ovD,-5))} – ${F(A(ovD,1))}</div><div class="sub">Bukan alat kontrasepsi</div></div></div>
+${cur?`<div class="card"><h2>🥗 Makan apa di fase ini?</h2><p class="mu" style="margin:0">${FOOD[cur[2]]}</p></div>`:''}
+<div class="card"><h2>💡 Tips hari ini</h2><p class="mu" style="margin:0">${dt}</p></div>
+<div class="card"><div class="mh"><button data-m="-1" aria-label="Bulan sebelumnya">‹</button><h2 style="margin:0">${cm.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</h2><button data-m="1" aria-label="Bulan berikutnya">›</button></div><div class="cal">${cells}</div><div class="leg"><span><i class="dot" style="background:var(--c1)"></i>Haid</span><span><i class="dot" style="border:2px dashed var(--c1)"></i>Perkiraan haid</span><span><i class="dot" style="background:var(--c3)"></i>Subur / ovulasi</span></div></div>
+<p class="mu" style="font-size:.88rem">${c.auto?'Perkiraan dihitung dari rata-rata siklusmu.':'Perkiraan memakai panjang siklus standar. Catat minimal dua haid agar lebih akurat.'}</p>`;
+first=false}
+function logv(){
+const t=today(),el=$('#log');if(!ld)ld=I(t);
+const sel=(a,b)=>a===b?'true':'false';
+el.innerHTML=`<div class="card"><h2>Catat harianmu</h2><p class="mu">Pilih tanggal, lalu isi yang kamu rasakan.</p><input type="date" id="ld" value="${ld}" max="${I(t)}" aria-label="Tanggal catatan">
+<h2 style="margin-top:18px">Mood</h2><div class="opts moods">${MOOD.map(m=>`<button data-mood="${m[0]}" aria-pressed="${sel(dr.m,m[0])}"><span>${m[0]}</span>${m[1]}</button>`).join('')}</div>
+<h2>Aliran darah</h2><div class="opts">${FLOW.map((f,i)=>`<button data-flow="${i}" aria-pressed="${sel(dr.f,i)}">${f}</button>`).join('')}</div>
+<h2>Gejala</h2><div class="opts">${SYM.map(x=>`<button data-sym="${x}" aria-pressed="${dr.s.includes(x)?'true':'false'}">${x}</button>`).join('')}</div>
+<div class="row"><button class="btn" id="saveLog">Simpan catatan</button><button class="btn2" id="markStart">Tandai awal haid</button><span class="ok" role="status">${msg}</span></div></div>
+<div class="card"><h2>Catatan terakhir</h2>${Object.keys(S.logs).sort().reverse().slice(0,6).map(k=>{const l=S.logs[k];return `<p style="margin:6px 0"><b>${F(P(k))}</b> ${l.m||''} <span class="mu">${l.f?'Aliran '+FLOW[l.f].toLowerCase()+'. ':''}${(l.s||[]).join(', ')}</span></p>`}).join('')||'<p class="mu" style="margin:0">Belum ada catatan.</p>'}</div>`}
+function ins(){
+const s=sorted(),g=ints(),el=$('#ins'),n=g.length;
+const avg=n?Math.round(g.reduce((a,b)=>a+b)/n):null,spread=n?Math.max(...g)-Math.min(...g):0;
+const reg=n<2?'Butuh data lebih banyak':spread<=7?'Cukup teratur':'Bervariasi';
+const cnt=(f)=>{const o={};Object.values(S.logs).forEach(l=>f(l).forEach(x=>o[x]=(o[x]||0)+1));return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,5)};
+const sy=cnt(l=>l.s||[]),md=cnt(l=>l.m?[l.m]:[]),mx=sy.length?sy[0][1]:1,mm=md.length?md[0][1]:1;
+const mxg=n?Math.max(...g):1;
+el.innerHTML=`<div class="grid"><div class="card"><div class="lbl">Rata-rata siklus</div><div class="val">${avg?avg+' hari':'–'}</div></div><div class="card"><div class="lbl">Keteraturan</div><div class="val">${reg}</div>${n>=2?`<div class="sub">Selisih ${spread} hari</div>`:''}</div></div>
+<div class="grid"><div class="card"><div class="lbl">Haid tercatat</div><div class="val">${s.length}</div></div><div class="card"><div class="lbl">Siklus terpendek / terpanjang</div><div class="val">${n?Math.min(...g)+' / '+Math.max(...g):'–'}</div></div></div>
+${n?`<div class="card"><h2>Panjang siklusmu</h2><div class="cols">${g.slice(-8).map(v=>`<div style="height:${Math.round(v/mxg*100)}%"><b>${v}</b></div>`).join('')}</div></div>`:''}
+<div class="card"><h2>Gejala yang sering muncul</h2>${sy.map(x=>`<div class="bar"><span style="width:110px">${x[0]}</span><i style="width:${Math.round(x[1]/mx*100)}px"></i><em>${x[1]}×</em></div>`).join('')||'<p class="mu" style="margin:0">Catat gejalamu di tab Catat untuk melihat polanya.</p>'}</div>
+<div class="card"><h2>Mood yang sering muncul</h2>${md.map(x=>`<div class="bar"><span style="width:110px">${x[0]}</span><i style="width:${Math.round(x[1]/mm*100)}px"></i><em>${x[1]}×</em></div>`).join('')||'<p class="mu" style="margin:0">Belum ada data mood.</p>'}</div>
+<div class="card"><h2>Riwayat haid</h2><ul class="h">${[...s].reverse().map((x,i,a)=>{const p=a[i+1];return `<li><span>${F(P(x))} ${P(x).getFullYear()}${p?` <span class="lbl">(${D(P(x),P(p))} hari)</span>`:''}</span><button class="lnk" data-del="${x}">Hapus</button></li>`}).join('')||'<li class="mu">Belum ada data.</li>'}</ul></div>
+<div class="card"><h2>Pengaturan</h2><p class="mu">Panjang siklus standar, dipakai saat datamu belum cukup.</p><div class="row"><input type="number" id="cy" min="20" max="45" value="${S.cycle}" style="width:90px" aria-label="Panjang siklus dalam hari"> <span>hari</span></div><p class="mu" style="margin-top:16px">Semua datamu hanya ada di perangkat ini.</p><button class="btn2" id="reset">${rst?'Yakin? Klik lagi untuk menghapus semua':'Hapus semua data'}</button></div>`}
+const V=[home,logv,ins,()=>{}],IDS=['home','log','ins','faq'];
+function tab(n){IDS.forEach((p,i)=>{$('#'+p).hidden=i!==n;$('#n'+i).setAttribute('aria-selected',i===n)});V[n]();window.scrollTo(0,0)}
+function ldDraft(){const l=S.logs[ld]||{};dr={m:l.m||'',f:l.f||0,s:[...(l.s||[])]}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id&&b.id.startsWith('n')&&b.closest('.nav'))return tab(+b.id[1]);
+if(d.go){ld=I(today());ldDraft();return tab(+d.go)}
+if(d.m){cm=new Date(cm.getFullYear(),cm.getMonth()+ +d.m,1);return home()}
+if(b.id==='add0'){const v=$('#d0').value;if(v&&!S.starts.includes(v)){S.starts.push(v);save();home()}return}
+if(d.mood!==undefined){dr.m=dr.m===d.mood?'':d.mood;msg='';return logv()}
+if(d.flow!==undefined){dr.f=+d.flow;msg='';return logv()}
+if(d.sym){dr.s=dr.s.includes(d.sym)?dr.s.filter(x=>x!==d.sym):[...dr.s,d.sym];msg='';return logv()}
+if(b.id==='saveLog'){if(dr.m||dr.f||dr.s.length)S.logs[ld]={...dr};else delete S.logs[ld];save();msg='Tersimpan ✓';return logv()}
+if(b.id==='markStart'){if(!S.starts.includes(ld)){S.starts.push(ld);save()}msg='Awal haid dicatat ✓';return logv()}
+if(d.del){S.starts=S.starts.filter(x=>x!==d.del);save();return ins()}
+if(b.id==='reset'){if(!rst){rst=true;return ins()}S={starts:[],cycle:28,logs:{}};save();rst=false;cm=null;return ins()}
+if(d.c){$('#q').value=d.c;faq(d.c)}});
+document.addEventListener('change',e=>{
+if(e.target.id==='cy'){S.cycle=Math.min(45,Math.max(20,+e.target.value||28));save();ins()}
+if(e.target.id==='ld'&&e.target.value){ld=e.target.value;ldDraft();msg='';logv()}});
+const FAQ=[
+{q:'Berapa lama siklus haid yang normal?',k:'siklus normal lama berapa hari durasi',a:'Siklus dihitung dari hari pertama haid sampai sehari sebelum haid berikutnya. Pada orang dewasa, siklus 21–35 hari dianggap normal, dan haid biasanya berlangsung 2–7 hari. Pada remaja yang baru haid, siklus bisa lebih panjang dan belum teratur selama beberapa tahun pertama.'},
+{q:'Kapan haid pertama biasanya datang?',k:'haid pertama menarche remaja umur usia',a:'Haid pertama umumnya datang pada usia 9–15 tahun. Jika belum haid sama sekali di usia 15 tahun, atau 3 tahun setelah payudara mulai tumbuh, sebaiknya periksa ke dokter.'},
+{q:'Nyeri haid itu wajar? Bagaimana meredakannya?',k:'nyeri sakit perut kram haid dismenore',a:'Kram ringan sampai sedang saat haid adalah hal yang umum. Kompres hangat di perut bawah, olahraga ringan, cukup tidur, dan obat pereda nyeri sesuai petunjuk kemasan bisa membantu. Periksakan ke dokter jika nyeri sangat berat, tidak mereda dengan obat, atau membuatmu tidak bisa sekolah atau bekerja.'},
+{q:'Kenapa haidku tidak teratur?',k:'tidak teratur telat terlambat maju mundur berubah pcos stres',a:'Penyebab yang umum antara lain stres, perubahan berat badan, olahraga berlebihan, kurang tidur, dan masa awal haid pada remaja. Kondisi seperti sindrom ovarium polikistik (PCOS) atau gangguan tiroid juga bisa menjadi penyebab. Periksa ke dokter jika siklusmu terus lebih pendek dari 21 hari atau lebih panjang dari 35 hari, atau haid berhenti lebih dari 3 bulan.'},
+{q:'Haid terlambat, apakah pasti hamil?',k:'telat terlambat hamil tes kehamilan test',a:'Tidak selalu. Stres, sakit, dan perubahan berat badan juga bisa menunda haid. Jika kamu sudah berhubungan seksual dan haid terlambat, tes kehamilan bisa dilakukan mulai sekitar satu minggu setelah jadwal haid yang terlewat. Jika hasilnya negatif tetapi haid belum datang juga, konsultasikan ke dokter.'},
+{q:'Darah haid banyak, kapan harus waspada?',k:'darah banyak deras gumpalan pendarahan lama',a:'Waspada jika kamu harus mengganti pembalut hampir setiap 1–2 jam, keluar gumpalan besar, haid lebih dari 7 hari, atau merasa pusing dan sangat lemas. Kondisi ini bisa menyebabkan anemia, jadi sebaiknya segera diperiksa dokter.'},
+{q:'Bagaimana mengatasi PMS?',k:'pms sindrom pramenstruasi mood emosi kembung payudara nyeri',a:'Gejala PMS seperti mudah marah, sedih, payudara nyeri, dan perut kembung muncul beberapa hari sebelum haid. Olahraga teratur, tidur cukup, mengurangi kafein dan makanan asin, serta makan teratur dapat membantu. Jika gejalanya sangat mengganggu hidupmu setiap bulan, bicarakan dengan dokter.'},
+{q:'Apa itu masa subur dan ovulasi?',k:'masa subur ovulasi sel telur hamil kontrasepsi',a:'Ovulasi adalah saat ovarium melepas sel telur, biasanya sekitar 14 hari sebelum haid berikutnya. Masa subur berlangsung sekitar 5 hari sebelum sampai 1 hari setelah ovulasi. Aplikasi ini hanya memberi perkiraan dan tidak boleh dipakai sebagai alat kontrasepsi, karena siklus bisa berubah.'},
+{q:'Keputihan yang normal dan yang tidak normal',k:'keputihan cairan vagina gatal bau',a:'Keputihan yang normal biasanya bening atau putih susu, tidak berbau menyengat, dan jumlahnya berubah sepanjang siklus. Periksakan ke dokter jika berwarna kuning, hijau, atau abu-abu, berbau tidak sedap, bergumpal seperti keju, atau disertai gatal, nyeri, dan perih.'},
+{q:'Bagaimana menjaga kebersihan saat haid?',k:'kebersihan pembalut higiene bersih infeksi menstruasi',a:'Ganti pembalut setiap 4–6 jam, atau lebih sering jika penuh. Cuci tangan sebelum dan sesudah mengganti, basuh area kewanitaan dari depan ke belakang dengan air bersih, dan keringkan. Hindari sabun pembersih berpewangi atau pembilasan ke dalam vagina (douching).'},
+{q:'Apa mitos tentang haid yang tidak benar?',k:'mitos keramas berenang olahraga makan dingin es',a:'Beberapa mitos yang tidak benar: keramas saat haid tidak berbahaya, berenang boleh dilakukan (gunakan tampon atau menstrual cup), olahraga ringan justru bisa mengurangi kram, dan makan es atau buah tertentu tidak membuat haid berhenti. Haid bukan sesuatu yang kotor atau memalukan.'},
+{q:'Kenapa remaja putri perlu cukup zat besi?',k:'anemia zat besi darah tablet tambah darah lemas pucat',a:'Kehilangan darah saat haid membuat kebutuhan zat besi meningkat. Makanan seperti daging, hati, ikan, telur, dan sayuran hijau membantu, ditambah vitamin C agar penyerapannya lebih baik. Tablet tambah darah untuk remaja putri tersedia di banyak sekolah dan puskesmas. Jika sering pusing, pucat, dan mudah lelah, periksakan kadar hemoglobinmu.'},
+{q:'Kapan sebaiknya ke dokter?',k:'dokter periksa waspada bahaya gejala puskesmas',a:'Segera periksa jika: belum haid sampai usia 15 tahun, haid berhenti lebih dari 3 bulan (dan tidak hamil), nyeri sangat berat, perdarahan sangat banyak atau di luar jadwal haid, perdarahan setelah menopause, atau keputihan abnormal. Kamu bisa mulai dari puskesmas, bidan, atau dokter umum, lalu dirujuk ke dokter kandungan bila perlu.'}];
+const CH=['nyeri haid','tidak teratur','keputihan','masa subur','darah banyak','mitos','dokter'];
+function faq(q){
+const w=q.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2);
+let L=FAQ.map(f=>({f,s:w.reduce((a,x)=>a+((f.k+' '+f.q.toLowerCase()).includes(x)?1:0),0)}));
+if(w.length)L=L.filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+$('#res').innerHTML=L.length?L.map((o,i)=>`<details${w.length&&i===0?' open':''}><summary>${o.f.q}</summary><p>${o.f.a}</p></details>`).join(''):'<p class="mu">Belum ada jawaban untuk pencarian itu. Coba kata kunci lain seperti “nyeri”, “keputihan”, atau “subur”, dan jika masih ragu, tanyakan ke tenaga kesehatan.</p>'}
+$('#chips').innerHTML=CH.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+$('#q').addEventListener('input',e=>faq(e.target.value));
+
+ld=I(today());ldDraft();home();faq('');
+</script>
+</body>
+</html>
